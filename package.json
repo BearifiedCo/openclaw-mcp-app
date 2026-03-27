@@ -1,0 +1,38 @@
+{
+  "name": "@bearifiedco/openclaw-agent-orchestrator",
+  "version": "1.0.0",
+  "description": "Interactive MCP App for AI agent orchestration — manage tasks, monitor agents, and coordinate workflows directly inside Claude",
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && tsc -p tsconfig.server.json && cross-env INPUT=mcp-app.html vite build",
+    "start": "concurrently --raw \"cross-env NODE_ENV=development INPUT=mcp-app.html vite build --watch\" \"tsx watch main.ts\"",
+    "dev": "npm start"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-app",
+    "agent-orchestration",
+    "openclaw",
+    "claude"
+  ],
+  "author": "BearifiedCo",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "^1.3.1",
+    "@modelcontextprotocol/sdk": "^1.28.0",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.5.0",
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.1.0",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.2",
+    "vite": "^8.0.3",
+    "vite-plugin-singlefile": "^2.3.2"
+  }
+}
